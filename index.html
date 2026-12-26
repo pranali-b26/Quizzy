@@ -224,167 +224,166 @@
               <span class="selected-pill" id="selected-category-label">Mixed Arena (All Topics)</span>
             </div>
 
-                <div class="controls-right">
-                  <div class="control-group">
-                    <span class="selected-label">Difficulty:</span>
-                    <div class="segmented-control difficulty-control" role="group" aria-label="Quiz difficulty">
-                      <button type="button" class="diff-btn" data-difficulty="easy">Easy</button>
-                      <button type="button" class="diff-btn active" data-difficulty="medium">Medium</button>
-                      <button type="button" class="diff-btn" data-difficulty="hard">Hard</button>
-                    </div>
-                  </div>
-
-                  <div class="control-group">
-                    <span class="selected-label">Length:</span>
-                    <div class="segmented-control" role="group" aria-label="Number of questions">
-                      <button type="button" class="seg-btn" data-count="5">5 Qs</button>
-                      <button type="button" class="seg-btn active" data-count="10">10 Qs</button>
-                    </div>
-                  </div>
+            <div class="controls-right">
+              <div class="control-group">
+                <span class="selected-label">Difficulty:</span>
+                <div class="segmented-control difficulty-control" role="group" aria-label="Quiz difficulty">
+                  <button type="button" class="diff-btn" data-difficulty="easy">Easy</button>
+                  <button type="button" class="diff-btn active" data-difficulty="medium">Medium</button>
+                  <button type="button" class="diff-btn" data-difficulty="hard">Hard</button>
                 </div>
               </div>
 
-              <div class="categories-grid" id="categories-grid">
-                <!-- HTML Card -->
-                <article class="category-card card-html" data-category="html" tabindex="0" role="button"
-                  aria-pressed="false">
-                  <div class="cat-card-glow"></div>
-                  <div class="cat-card-top">
-                    <div class="cat-icon" aria-hidden="true">
-                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                        stroke-linejoin="round">
-                        <polyline points="16 18 22 12 16 6"></polyline>
-                        <polyline points="8 6 2 12 8 18"></polyline>
-                      </svg>
-                    </div>
-                    <span class="cat-badge">10 Questions</span>
-                  </div>
-                  <h3 class="cat-title">HTML</h3>
-                  <p class="cat-desc">
-                    Master semantic tags, accessibility, forms, multimedia, and modern document structure.
-                  </p>
-                  <div class="cat-meta">
-                    <span class="cat-time" data-time-for="html">15s / question</span>
-                    <span class="cat-dot"></span>
-                    <span>Core Web</span>
-                  </div>
-                  <div class="cat-footer">
-                    <button type="button" class="btn-cat-start" data-launch="html">
-                      Start HTML Quiz
-                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
-                        stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M5 12h14"></path>
-                        <path d="m12 5 7 7-7 7"></path>
-                      </svg>
-                    </button>
-                  </div>
-                </article>
-
-                <!-- CSS Card -->
-                <article class="category-card card-css" data-category="css" tabindex="0" role="button"
-                  aria-pressed="false">
-                  <div class="cat-card-glow"></div>
-                  <div class="cat-card-top">
-                    <div class="cat-icon" aria-hidden="true">
-                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                        stroke-linejoin="round">
-                        <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"></path>
-                      </svg>
-                    </div>
-                    <span class="cat-badge">10 Questions</span>
-                  </div>
-                  <h3 class="cat-title">CSS</h3>
-                  <p class="cat-desc">
-                    Test Flexbox, Grid, specificity, responsive breakpoints, variables, and animations.
-                  </p>
-                  <div class="cat-meta">
-                    <span class="cat-time" data-time-for="css">15s / question</span>
-                    <span class="cat-dot"></span>
-                    <span>UI &amp; Styling</span>
-                  </div>
-                  <div class="cat-footer">
-                    <button type="button" class="btn-cat-start" data-launch="css">
-                      Start CSS Quiz
-                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
-                        stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M5 12h14"></path>
-                        <path d="m12 5 7 7-7 7"></path>
-                      </svg>
-                    </button>
-                  </div>
-                </article>
-
-                <!-- JavaScript Card -->
-                <article class="category-card card-js" data-category="javascript" tabindex="0" role="button"
-                  aria-pressed="false">
-                  <div class="cat-card-glow"></div>
-                  <div class="cat-card-top">
-                    <div class="cat-icon" aria-hidden="true">
-                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                        stroke-linejoin="round">
-                        <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
-                      </svg>
-                    </div>
-                    <span class="cat-badge">10 Questions</span>
-                  </div>
-                  <h3 class="cat-title">JavaScript</h3>
-                  <p class="cat-desc">
-                    Conquer ES6+, arrays, closures, promises, DOM events, and type quirks.
-                  </p>
-                  <div class="cat-meta">
-                    <span class="cat-time" data-time-for="javascript">18s / question</span>
-                    <span class="cat-dot"></span>
-                    <span>Interactivity</span>
-                  </div>
-                  <div class="cat-footer">
-                    <button type="button" class="btn-cat-start" data-launch="javascript">
-                      Start JS Quiz
-                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
-                        stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M5 12h14"></path>
-                        <path d="m12 5 7 7-7 7"></path>
-                      </svg>
-                    </button>
-                  </div>
-                </article>
-
-                <!-- Python Card -->
-                <article class="category-card card-python" data-category="python" tabindex="0" role="button"
-                  aria-pressed="false">
-                  <div class="cat-card-glow"></div>
-                  <div class="cat-card-top">
-                    <div class="cat-icon" aria-hidden="true">
-                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                        stroke-linejoin="round">
-                        <rect x="3" y="4" width="18" height="16" rx="3"></rect>
-                        <path d="m8 9 3 3-3 3"></path>
-                        <line x1="13" y1="15" x2="16" y2="15"></line>
-                      </svg>
-                    </div>
-                    <span class="cat-badge">10 Questions</span>
-                  </div>
-                  <h3 class="cat-title">Python</h3>
-                  <p class="cat-desc">
-                    Sharpen lists, dictionaries, functions, slicing, loops, and Pythonic logic.
-                  </p>
-                  <div class="cat-meta">
-                    <span class="cat-time" data-time-for="python">18s / question</span>
-                    <span class="cat-dot"></span>
-                    <span>Backend &amp; AI</span>
-                  </div>
-                  <div class="cat-footer">
-                    <button type="button" class="btn-cat-start" data-launch="python">
-                      Start Python Quiz
-                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
-                        stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M5 12h14"></path>
-                        <path d="m12 5 7 7-7 7"></path>
-                      </svg>
-                    </button>
-                  </div>
-                </article>
+              <div class="control-group">
+                <span class="selected-label">Length:</span>
+                <div class="segmented-control" role="group" aria-label="Number of questions">
+                  <button type="button" class="seg-btn" data-count="5">5 Qs</button>
+                  <button type="button" class="seg-btn active" data-count="10">10 Qs</button>
+                </div>
               </div>
             </div>
+          </div>
+
+          <div class="categories-grid" id="categories-grid">
+            <!-- HTML Card -->
+            <article class="category-card card-html" data-category="html" tabindex="0" role="button"
+              aria-pressed="false">
+              <div class="cat-card-glow"></div>
+              <div class="cat-card-top">
+                <div class="cat-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round">
+                    <polyline points="16 18 22 12 16 6"></polyline>
+                    <polyline points="8 6 2 12 8 18"></polyline>
+                  </svg>
+                </div>
+                <span class="cat-badge">10 Questions</span>
+              </div>
+              <h3 class="cat-title">HTML</h3>
+              <p class="cat-desc">
+                Master semantic tags, accessibility, forms, multimedia, and modern document structure.
+              </p>
+              <div class="cat-meta">
+                <span class="cat-time" data-time-for="html">15s / question</span>
+                <span class="cat-dot"></span>
+                <span>Core Web</span>
+              </div>
+              <div class="cat-footer">
+                <button type="button" class="btn-cat-start" data-launch="html">
+                  Start HTML Quiz
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
+                    stroke-linejoin="round">
+                    <path d="M5 12h14"></path>
+                    <path d="m12 5 7 7-7 7"></path>
+                  </svg>
+                </button>
+              </div>
+            </article>
+
+            <!-- CSS Card -->
+            <article class="category-card card-css" data-category="css" tabindex="0" role="button" aria-pressed="false">
+              <div class="cat-card-glow"></div>
+              <div class="cat-card-top">
+                <div class="cat-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round">
+                    <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"></path>
+                  </svg>
+                </div>
+                <span class="cat-badge">10 Questions</span>
+              </div>
+              <h3 class="cat-title">CSS</h3>
+              <p class="cat-desc">
+                Test Flexbox, Grid, specificity, responsive breakpoints, variables, and animations.
+              </p>
+              <div class="cat-meta">
+                <span class="cat-time" data-time-for="css">15s / question</span>
+                <span class="cat-dot"></span>
+                <span>UI &amp; Styling</span>
+              </div>
+              <div class="cat-footer">
+                <button type="button" class="btn-cat-start" data-launch="css">
+                  Start CSS Quiz
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
+                    stroke-linejoin="round">
+                    <path d="M5 12h14"></path>
+                    <path d="m12 5 7 7-7 7"></path>
+                  </svg>
+                </button>
+              </div>
+            </article>
+
+            <!-- JavaScript Card -->
+            <article class="category-card card-js" data-category="javascript" tabindex="0" role="button"
+              aria-pressed="false">
+              <div class="cat-card-glow"></div>
+              <div class="cat-card-top">
+                <div class="cat-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round">
+                    <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+                  </svg>
+                </div>
+                <span class="cat-badge">10 Questions</span>
+              </div>
+              <h3 class="cat-title">JavaScript</h3>
+              <p class="cat-desc">
+                Conquer ES6+, arrays, closures, promises, DOM events, and type quirks.
+              </p>
+              <div class="cat-meta">
+                <span class="cat-time" data-time-for="javascript">18s / question</span>
+                <span class="cat-dot"></span>
+                <span>Interactivity</span>
+              </div>
+              <div class="cat-footer">
+                <button type="button" class="btn-cat-start" data-launch="javascript">
+                  Start JS Quiz
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
+                    stroke-linejoin="round">
+                    <path d="M5 12h14"></path>
+                    <path d="m12 5 7 7-7 7"></path>
+                  </svg>
+                </button>
+              </div>
+            </article>
+
+            <!-- Python Card -->
+            <article class="category-card card-python" data-category="python" tabindex="0" role="button"
+              aria-pressed="false">
+              <div class="cat-card-glow"></div>
+              <div class="cat-card-top">
+                <div class="cat-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round">
+                    <rect x="3" y="4" width="18" height="16" rx="3"></rect>
+                    <path d="m8 9 3 3-3 3"></path>
+                    <line x1="13" y1="15" x2="16" y2="15"></line>
+                  </svg>
+                </div>
+                <span class="cat-badge">10 Questions</span>
+              </div>
+              <h3 class="cat-title">Python</h3>
+              <p class="cat-desc">
+                Sharpen lists, dictionaries, functions, slicing, loops, and Pythonic logic.
+              </p>
+              <div class="cat-meta">
+                <span class="cat-time" data-time-for="python">18s / question</span>
+                <span class="cat-dot"></span>
+                <span>Backend &amp; AI</span>
+              </div>
+              <div class="cat-footer">
+                <button type="button" class="btn-cat-start" data-launch="python">
+                  Start Python Quiz
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
+                    stroke-linejoin="round">
+                    <path d="M5 12h14"></path>
+                    <path d="m12 5 7 7-7 7"></path>
+                  </svg>
+                </button>
+              </div>
+            </article>
+          </div>
+        </div>
       </section>
 
       <!-- Live Quiz Spotlight Section -->
@@ -571,7 +570,8 @@
           <!-- Quiz Card Footer -->
           <div class="quiz-footer">
             <p class="keyboard-hint">Tip: Press <strong>1–4</strong> or <strong>A–D</strong> to answer,
-              <strong>Enter</strong> for next.</p>
+              <strong>Enter</strong> for next.
+            </p>
             <button type="button" class="btn btn-primary" id="next-question-btn" disabled>
               <span>Next Question</span>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"

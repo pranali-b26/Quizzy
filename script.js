@@ -512,6 +512,9 @@
     timeLeft: 15,
     timeLimit: 15,
     timerId: null,
+    timerDeadlineMs: 0,
+    remainingMs: 0,
+    pausedAtMs: 0,
     questionStartMs: 0,
     totalTimeSpentSec: 0,
     history: [],
@@ -1134,9 +1137,14 @@
       dom.timerBarFill.classList.toggle("warning", isWarning);
     }
 
-    function startTimer() {
+    function startTimer(resume = false) {
       clearTimer();
-      state.timeLeft = state.timeLimit;
+      if (!resume) {
+        state.remainingMs = state.timeLimit * 1000;
+        state.pausedAtMs = 0;
+      }
+      state.timerDeadlineMs = Date.now() + state.remainingMs;
+      state.timeLeft = Math.ceil(state.remainingMs / 1000);
       updateTimerUI();
 
       state.timerId = setInterval(() => {
@@ -1144,14 +1152,29 @@
           clearTimer();
           return;
         }
-        state.timeLeft -= 1;
+        state.remainingMs = Math.max(0, state.timerDeadlineMs - Date.now());
+        state.timeLeft = Math.ceil(state.remainingMs / 1000);
         updateTimerUI();
 
-        if (state.timeLeft <= 0) {
+        if (state.remainingMs <= 0) {
           clearTimer();
           handleTimeout();
         }
-      }, 1000);
+      }, 100);
+    }
+
+    function pauseQuizTimer() {
+      if (state.answered || state.timerId === null) return;
+      state.pausedAtMs = Date.now();
+      state.remainingMs = Math.max(0, state.timerDeadlineMs - state.pausedAtMs);
+      clearTimer();
+    }
+
+    function resumeQuizTimer() {
+      if (!state.pausedAtMs) return;
+      state.questionStartMs += Date.now() - state.pausedAtMs;
+      state.pausedAtMs = 0;
+      if (!state.answered) startTimer(true);
     }
 
     /* ------------------------------------------------------------------------
@@ -1542,6 +1565,7 @@
       // If inside an active quiz, prompt confirmation first
       if (!dom.quizView.hidden) {
         dom.quitModal.dataset.pendingSection = sectionKey;
+        pauseQuizTimer();
         dom.quitModal.hidden = false;
         return;
       }
@@ -1675,11 +1699,13 @@
 
       dom.quitQuizBtn.addEventListener("click", () => {
         dom.quitModal.dataset.pendingSection = "categories";
+        pauseQuizTimer();
         dom.quitModal.hidden = false;
       });
 
       dom.cancelQuitBtn.addEventListener("click", () => {
         dom.quitModal.hidden = true;
+        resumeQuizTimer();
       });
 
       dom.confirmQuitBtn.addEventListener("click", () => {
@@ -1696,7 +1722,10 @@
 
       // Close modal on backdrop click or Escape
       dom.quitModal.addEventListener("click", (e) => {
-        if (e.target === dom.quitModal) dom.quitModal.hidden = true;
+        if (e.target === dom.quitModal) {
+          dom.quitModal.hidden = true;
+          resumeQuizTimer();
+        }
       });
 
       // Result actions
@@ -1725,7 +1754,10 @@
       // Keyboard shortcuts during active quiz
       document.addEventListener("keydown", (e) => {
         if (e.key === "Escape") {
-          if (!dom.quitModal.hidden) dom.quitModal.hidden = true;
+          if (!dom.quitModal.hidden) {
+            dom.quitModal.hidden = true;
+            resumeQuizTimer();
+          }
           closeMobileMenu();
           return;
         }

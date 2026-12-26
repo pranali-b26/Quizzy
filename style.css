@@ -950,16 +950,13 @@ a {
   border: 1px solid rgba(255, 255, 255, 0.16);
 }
 
-.seg-btn {
-
-  .seg-btn,
-  .diff-btn {
+.seg-btn,
+.diff-btn {
     padding: 0.36rem 0.9rem;
     border-radius: var(--radius-pill);
     font-size: 0.84rem;
     font-weight: 700;
     color: var(--text-soft);
-    transition: background 0.2s ease, color 0.2s ease;
     transition: background 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
   }
 
