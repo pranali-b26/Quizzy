@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://pranali-b26.github.io/Quizzy/sitemap.xml
